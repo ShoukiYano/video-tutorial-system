@@ -1,12 +1,11 @@
+// pages/api/auth/register.js
 import bcrypt from 'bcrypt';
 import { query } from '../../../lib/db';
 import { isValidEmail, isNonEmpty } from '../../../lib/validators';
 import { signToken, setAuthCookie } from '../../../lib/auth';
 
-// ✅ API ルートは「default の関数」を必ず export する
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    // 405 を返す（GETで叩くと今後も失敗するので）
     res.setHeader('Allow', 'POST');
     return res.status(405).end('Method Not Allowed');
   }
@@ -30,10 +29,14 @@ export default async function handler(req, res) {
     const user = rows[0];
     const token = signToken({ id: user.id, role: user.role });
     setAuthCookie(res, token);
-
     return res.status(201).json(user);
   } catch (e) {
-    // 一意制約違反など
-    return res.status(409).json({ error: 'ユーザー名またはメールが既に使用されています' });
+    // 23505 = unique_violation
+    if (e && e.code === '23505') {
+      return res.status(409).json({ error: 'ユーザー名またはメールが既に使用されています' });
+    }
+    console.error('[register] unexpected error:', e); // ログで原因特定
+    return res.status(500).json({ error: 'サーバーエラーが発生しました' });
   }
 }
+
