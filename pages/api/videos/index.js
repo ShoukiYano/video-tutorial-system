@@ -1,6 +1,6 @@
 import { query } from '../../../lib/db';
 import { requireAdmin } from '../../../lib/auth';
-import { isNonEmpty, isYoutubeUrl } from '../../../lib/validators';
+import { isNonEmpty, isYouTubeUrl } from '../../../lib/validators';
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     if (!user) return; // response済
 
     const { title, youtube_url, description, category_id } = req.body || {};
-    if (!isNonEmpty(title) || !isYoutubeUrl(youtube_url)) {
+    if (!isNonEmpty(title) || !isYouTubeUrl(youtube_url)) {
       return res.status(400).json({ error: 'タイトルとYoutube URLを確認してください' });
     }
     const { rows } = await query(
