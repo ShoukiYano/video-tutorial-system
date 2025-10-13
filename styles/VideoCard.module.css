@@ -1,0 +1,5 @@
+.card{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+.thumb img{display:block;width:100%;height:auto}
+.body{padding:12px}
+.title{font-weight:700;display:block;margin-bottom:6px}
+.desc{color:#555;font-size:14px;line-height:1.5}
