@@ -1,0 +1,6 @@
+.box{max-width:360px;margin:40px auto;padding:24px;background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+.box h1{margin-top:0}
+.box label{display:block;margin:12px 0}
+.box input{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px}
+.err{color:#c00}
+.box button{width:100%;padding:10px;border:0;background:#0b61ff;color:#fff;border-radius:8px}
